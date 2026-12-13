@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<!--
+  صفحة ذكريات — قالب جاهز
+  ========================
+  كل اللي هتعدله موجود في أول سطر بعد <script> تحت (حاجة اسمها CONFIG).
+  الصور بتحطها في فولدر اسمه photos جانب الملف ده، وتكتب أسماءها في CONFIG.
+  لو صورة مش موجودة، الصفحة بتعرض مكان فاضي بدالها ومش بتكسر.
+
+  طريقة الرفع ببلاش، من المتصفح بس:
+  1. حساب مجاني على github.com.
+  2. New repository، واسمه USERNAME.github.io، وخليه Public.
+  3. Add file ثم Create new file، اسمه index.html، الصق الكود كله، واضغط Commit changes.
+  4. Settings ثم Pages، واختار Deploy from a branch، وبعدها main و / (root)، واضغط Save.
+  5. بعد دقيقة الصفحة هتفتح على USERNAME.github.io.
+  6. أي تعديل: افتح index.html من جوه GitHub، اضغط القلم، عدّل، واضغط Commit.
+  7. الصور: Add file ثم Upload files، وبعدها اكتب أسماءها في CONFIG، أو حط لينك صورة في src.
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3b0a14">
+<meta name="robots" content="noindex">
+<title>ذكرى</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wine-1:#4d0f1b;
+    --wine-2:#2b0710;
+    --paper:#f7edd8;
+    --paper-2:#efe0c2;
+    --ink:#4a2a1e;
+    --ink-soft:#7a5a4a;
+    --gold:#c8a34a;
+    --rose:#b3556a;
+    --serif:"Amiri","Noto Naskh Arabic",Georgia,serif;
+    --sans:"Cairo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(120% 60% at 50% 0%, #5c1424 0%, rgba(92,20,36,0) 60%),
+      radial-gradient(90% 50% at 50% 100%, #6a1730 0%, rgba(106,23,48,0) 55%),
+      linear-gradient(180deg,var(--wine-1) 0%,var(--wine-2) 100%);
+    background-attachment:fixed;
+    color:var(--paper);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.8;
+    min-height:100%;
+    overflow-x:hidden;
+  }
+  .stars{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55}
+  .stars i{
+    position:absolute;border-radius:50%;
+    background:radial-gradient(circle,#ffe9b8 0%,rgba(255,220,160,.55) 40%,rgba(255,200,140,0) 70%);
+    animation:float 9s ease-in-out infinite;
+  }
+  @keyframes float{
+    0%,100%{transform:translateY(0) scale(1);opacity:.35}
+    50%{transform:translateY(-14px) scale(1.12);opacity:.8}
+  }
+  main{position:relative;z-index:1}
+
+  /* ---------- الظرف ---------- */
+  .hero{
+    min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:26px;padding:32px 22px 48px;text-align:center;
+  }
+  .hero .to{
+    font-family:var(--serif);font-size:1.5rem;color:#f4dfae;letter-spacing:.5px;
+    opacity:.95;
+  }
+  .envelope{
+    position:relative;width:min(82vw,340px);aspect-ratio:1.5/1;
+    border-radius:12px;
+    background:linear-gradient(168deg,#fdf7e8 0%,#f0e0c0 60%,#e6d3ab 100%);
+    box-shadow:0 30px 55px -20px rgba(0,0,0,.8), inset 0 0 0 1px rgba(255,255,255,.45);
+    cursor:pointer;
+    perspective:900px;
+    animation:breathe 4s ease-in-out infinite;
+  }
+  @keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .env-inner{
+    position:absolute;left:10%;right:10%;top:26%;bottom:11%;
+    background:linear-gradient(180deg,#fffdf6,#f6ebd4);
+    border-radius:3px;z-index:1;
+    box-shadow:0 3px 10px rgba(120,90,50,.16) inset;
+    transition:transform .9s cubic-bezier(.4,0,.2,1) .1s;
+  }
+  .env-front{
+    position:absolute;inset:0;border-radius:12px;z-index:2;
+    background:linear-gradient(180deg,#f8ecd3 0%,#f2e3c3 55%,#e8d5ae 100%);
+    clip-path:polygon(0 100%,0 16%,50% 64%,100% 16%,100% 100%);
+  }
+  .flap{
+    position:absolute;left:0;right:0;top:0;height:68%;
+    background:linear-gradient(180deg,#fffaf0 0%,#f4e6c9 70%,#ecdbb8 100%);
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    border-radius:12px 12px 0 0;
+    transform-origin:top center;
+    transition:transform .9s cubic-bezier(.5,0,.3,1);
+    z-index:3;
+  }
+  .seal{
+    position:absolute;left:50%;top:64%;width:62px;height:62px;margin:-31px 0 0 -31px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#c8576d,#8d1f36 62%,#6b1425);
+    box-shadow:0 8px 18px -6px rgba(0,0,0,.65), inset 0 0 0 3px rgba(255,220,200,.22);
+    display:grid;place-items:center;font-size:24px;color:#ffdfe6;
+    z-index:5;transition:transform .55s ease, opacity .45s ease;
+  }
+  .hero.opened .flap{transform:rotateX(-158deg);opacity:0;transition:transform .9s cubic-bezier(.5,0,.3,1),opacity .35s ease .5s}
+  .hero.opened .seal{transform:scale(1.7) rotate(22deg);opacity:0}
+  .hero.opened .env-inner{transform:translateY(-70%)}
+  .hero.opened .envelope{animation:none;transform:translateY(10px) scale(.97);transition:transform .6s ease}
+  .hint{
+    font-size:.95rem;color:#f0d9a8;opacity:.9;
+    display:inline-flex;align-items:center;gap:8px;
+    padding:9px 18px;border:1px solid rgba(240,217,168,.35);border-radius:999px;
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  .hero.opened .hint{opacity:0;animation:none;transition:opacity .3s}
+  @keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+
+  /* ---------- الورقة ---------- */
+  section{padding:0 18px}
+  .sheet-wrap{padding:8px 0 44px;display:flex;justify-content:center}
+  .sheet{
+    width:100%;max-width:520px;
+    background:
+      radial-gradient(80% 60% at 50% 0%, #fdf7e9 0%, var(--paper) 45%, var(--paper-2) 100%);
+    color:var(--ink);
+    border-radius:16px;
+    padding:34px 26px 30px;
+    box-shadow:0 30px 60px -24px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.35) inset;
+    position:relative;
+    opacity:0;transform:translateY(26px) scale(.97);
+    transition:opacity .7s ease, transform .7s cubic-bezier(.34,1.15,.64,1);
+  }
+  .sheet-wrap.show .sheet{opacity:1;transform:none}
+  .sheet::before,.sheet::after{
+    content:"";position:absolute;left:18px;right:18px;height:7px;
+    background-image:radial-gradient(circle at 4px 4px, transparent 2.6px, rgba(196,158,86,.42) 2.7px, rgba(196,158,86,.42) 3.3px, transparent 3.4px);
+    background-size:8px 7px;background-repeat:repeat-x;
+  }
+  .sheet::before{top:11px}
+  .sheet::after{bottom:11px;transform:rotate(180deg)}
+  .sheet h1{
+    font-family:var(--serif);font-size:1.75rem;line-height:1.5;
+    margin:6px 0 18px;text-align:center;color:#5b2c22;font-weight:700;
+  }
+  .sheet .lines{font-family:var(--serif);font-size:1.18rem;line-height:2.1;white-space:pre-line;text-align:center}
+  .sheet .sign{
+    font-family:var(--serif);font-size:1.2rem;text-align:center;margin-top:22px;color:#8d3f52;
+  }
+  .sheet .rule{
+    width:64px;height:1px;background:linear-gradient(90deg,transparent,rgba(140,100,70,.55),transparent);
+    margin:20px auto;
+  }
+
+  .title{
+    font-family:var(--serif);font-size:1.5rem;text-align:center;color:#f6e2b6;
+    margin:34px 0 18px;
+  }
+  .title span{display:block;font-family:var(--sans);font-size:.8rem;letter-spacing:2px;color:rgba(246,226,182,.55);margin-top:2px}
+
+  /* ---------- الصور ---------- */
+  .gallery{max-width:560px;margin:0 auto;padding-bottom:10px}
+  .track{
+    display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;
+    padding:4px 18px 8px;
+  }
+  .track::-webkit-scrollbar{display:none}
+  .slide{
+    flex:0 0 84%;scroll-snap-align:center;
+    border-radius:18px;overflow:hidden;background:#1d0509;
+    box-shadow:0 18px 34px -18px rgba(0,0,0,.9), 0 0 0 1px rgba(255,235,200,.14);
+  }
+  .slide .frame{
+    position:relative;aspect-ratio:4/5;background:linear-gradient(150deg,#6a2436,#31101a);
+    display:grid;place-items:center;
+  }
+  .slide img{width:100%;height:100%;object-fit:cover;display:block}
+  .slide .ph{
+    position:absolute;inset:0;display:none;place-items:center;text-align:center;
+    font-size:.9rem;color:rgba(255,235,205,.6);padding:16px;
+  }
+  .slide .frame.empty .ph{display:grid}
+  .slide .cap{
+    padding:12px 16px 14px;background:rgba(20,4,8,.55);
+    font-size:.95rem;color:#f4e3c4;text-align:center;
+    border-top:1px solid rgba(255,235,200,.1);
+  }
+  .dots{display:flex;gap:7px;justify-content:center;margin-top:14px}
+  .dots i{width:6px;height:6px;border-radius:50%;background:rgba(246,226,182,.3);transition:.3s}
+  .dots i.on{background:var(--gold);width:18px;border-radius:3px}
+
+  /* ---------- العداد ---------- */
+  .counter{max-width:560px;margin:0 auto;text-align:center}
+  .count-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+  .cell{
+    background:linear-gradient(180deg,rgba(255,240,210,.12),rgba(255,240,210,.04));
+    border:1px solid rgba(246,226,182,.22);
+    border-radius:14px;padding:14px 4px 10px;
+  }
+  .cell b{display:block;font-family:var(--serif);font-size:1.6rem;color:#fdf0cf;font-weight:700;line-height:1.2}
+  .cell small{display:block;font-size:.7rem;color:rgba(246,226,182,.65);margin-top:4px}
+  .since{font-size:.85rem;color:rgba(246,226,182,.6);margin-top:12px}
+
+  /* ---------- التايم لاين ---------- */
+  .timeline{max-width:560px;margin:0 auto;position:relative;padding:6px 0 20px}
+  .timeline::before{
+    content:"";position:absolute;top:0;bottom:24px;right:19px;width:1px;
+    background:linear-gradient(180deg,transparent,rgba(246,226,182,.35),rgba(246,226,182,.1));
+  }
+  .event{position:relative;padding:0 46px 20px 0}
+  .event::before{
+    content:"";position:absolute;right:13px;top:20px;width:13px;height:13px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#ffe7b6,#c8a34a 70%);
+    box-shadow:0 0 0 4px rgba(200,163,74,.14);
+  }
+  .card{
+    background:linear-gradient(180deg,rgba(255,240,210,.10),rgba(255,240,210,.03));
+    border:1px solid rgba(246,226,182,.18);
+    border-radius:14px;padding:14px 16px;
+  }
+  .card .date{
+    font-size:.75rem;letter-spacing:1px;color:#e9c98a;margin-bottom:4px;
+  }
+  .card h3{font-family:var(--serif);font-size:1.12rem;margin:0 0 4px;color:#fbeed0;font-weight:700}
+  .card p{margin:0;font-size:.92rem;color:rgba(250,238,214,.8);line-height:1.8}
+
+  footer{
+    text-align:center;padding:26px 24px 54px;color:#f2dcae;
+  }
+  footer .end{font-family:var(--serif);font-size:1.25rem;line-height:1.9;max-width:420px;margin:0 auto 10px}
+  footer .names{font-size:.8rem;letter-spacing:3px;color:rgba(242,220,174,.6)}
+  .heart{color:var(--rose)}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important;transition:none!important}
+    .sheet{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<main>
+  <div class="hero" id="hero">
+    <div class="to" id="heroTo"></div>
+    <div class="envelope" id="envelope">
+      <div class="env-inner"></div>
+      <div class="env-front"></div>
+      <div class="flap"></div>
+      <div class="seal">♥</div>
+    </div>
+    <div class="hint" id="hint">اضغط على الظرف</div>
+  </div>
+
+  <div class="sheet-wrap" id="letter">
+    <article class="sheet">
+      <h1 id="letterTitle"></h1>
+      <div class="lines" id="letterLines"></div>
+      <div class="rule"></div>
+      <div class="sign" id="signature"></div>
+    </article>
+  </div>
+
+  <section class="gallery" id="gallery">
+    <h2 class="title" id="galleryTitle"></h2>
+    <div class="track" id="track"></div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <section class="counter" id="counter">
+    <h2 class="title" id="counterTitle"></h2>
+    <div class="count-grid">
+      <div class="cell"><b id="cD">٠</b><small>يوم</small></div>
+      <div class="cell"><b id="cH">٠</b><small>ساعة</small></div>
+      <div class="cell"><b id="cM">٠</b><small>دقيقة</small></div>
+      <div class="cell"><b id="cS">٠</b><small>ثانية</small></div>
+    </div>
+    <div class="since" id="since"></div>
+  </section>
+
+  <section class="timeline" id="timeline">
+    <h2 class="title" id="timelineTitle"></h2>
+    <div id="events"></div>
+  </section>
+
+  <footer>
+    <div class="end" id="endLine"></div>
+    <div class="names" id="names"></div>
+  </footer>
+</main>
+
+<script>
+/* ============================================================
+   عدّل من هنا بس 👇  (كل حاجة مكتوبة بين علامتين تنصيص)
+   ============================================================ */
+const CONFIG = {
+  // الأسماء
+  toName: "لانا",
+  fromName: "محمد",
+
+  // تاريخ أول يوم ليكم (سنة-شهر-يوم T ساعة:دقيقة) — العداد بيعد من التاريخ ده
+  startDate: "2023-02-14T20:00:00",
+
+  // الرسالة اللي جوه الظرف
+  letterTitle: "إلى حبيبتي",
+  letterLines: `كل حاجة بدأت عادي جدًا، ومحدش فينا كان متوقع إنها توصل هنا.
+السنين اللي فاتوا كان فيهم كل حاجة: ضحك، وزعل، وكلام لحد الفجر.
+وأنا لسه بختارك كل يوم.`,
+  signature: "من محمد ♥",
+
+  // الصور: يا إما ترفعها في فولدر photos وتكتب اسمها في file،
+  // أو تحط لينك صورة على النت في src (زي لينك imgbb) وتسيب file فاضي.
+  galleryTitle: "ذكرياتنا سوا",
+  photos: [
+    { file: "photos/1.jpg", caption: "أول مرة" },
+    { file: "photos/2.jpg", caption: "أول خروجة" },
+    { file: "photos/3.jpg", caption: "يوم ما ضحكنا كتير" },
+    { file: "photos/4.jpg", caption: "أحلى يوم" },
+    { file: "photos/5.jpg", caption: "لسه فاكر" },
+    { file: "photos/6.jpg", caption: "وباقي كتير" }
+  ],
+
+  // العداد
+  counterTitle: "بقالنا مع بعض",
+
+  // التايم لاين: زوّد أو امسح زي ما تحب
+  timelineTitle: "تاريخنا مع بعض",
+  timeline: [
+    { date: "١٤ فبراير ٢٠٢٣", title: "أول يوم", text: "اليوم اللي قررنا فيه إننا لبعض." },
+    { date: "٢٠٢٣", title: "أول مشوار", text: "قعدنا نتكلم لحد ما الدنيا قفلت." },
+    { date: "٢٠٢٤", title: "سنة عدت", text: "سنة كاملة وأحنا لسه بنختار بعض." },
+    { date: "٢٠٢٦", title: "لسه في البداية", text: "وكل يوم بيعدي بيثبت إن الاختيار صح." }
+  ],
+
+  // آخر سطر في الصفحة
+  endLine: "كل يوم معاك أحلى من اللي قبله ❤️"
+};
+/* ============================================================
+   خلاص، متعدلش تحت السطر ده
+   ============================================================ */
+
+(function(){
+  const $ = (id) => document.getElementById(id);
+  const ar = (n) => Number(n).toLocaleString("ar-EG", { useGrouping: false });
+
+  // ---- نجوم/قلوب خفيفة في الخلفية
+  const stars = $("stars");
+  for (let i = 0; i < 26; i++) {
+    const s = document.createElement("i");
+    const size = 2 + Math.random() * 4;
+    s.style.width = size + "px";
+    s.style.height = size + "px";
+    s.style.left = Math.random() * 100 + "%";
+    s.style.top = Math.random() * 100 + "%";
+    s.style.animationDelay = (Math.random() * 9).toFixed(1) + "s";
+    s.style.animationDuration = (7 + Math.random() * 6).toFixed(1) + "s";
+    stars.appendChild(s);
+  }
+
+  // ---- النصوص
+  $("heroTo").textContent = "إلى " + CONFIG.toName;
+  $("letterTitle").textContent = CONFIG.letterTitle;
+  $("letterLines").textContent = CONFIG.letterLines;
+  $("signature").textContent = CONFIG.signature;
+  $("galleryTitle").innerHTML = CONFIG.galleryTitle + "<span>اسحب</span>";
+  $("counterTitle").innerHTML = CONFIG.counterTitle;
+  $("timelineTitle").innerHTML = CONFIG.timelineTitle;
+  $("endLine").textContent = CONFIG.endLine;
+  $("names").textContent = CONFIG.fromName + "  ·  " + CONFIG.toName;
+
+  // ---- الصور
+  const track = $("track"), dots = $("dots");
+  CONFIG.photos.forEach((p, i) => {
+    const slide = document.createElement("div");
+    slide.className = "slide";
+    const frame = document.createElement("div");
+    frame.className = "frame";
+    const img = document.createElement("img");
+    img.src = p.src || p.file; img.alt = p.caption || ""; img.loading = "lazy";
+    const ph = document.createElement("div");
+    ph.className = "ph";
+    ph.textContent = "مكان الصورة: " + (p.caption || "صورة رقم " + (i + 1)) + " — حطها في فولدر photos";
+    img.onerror = () => { frame.classList.add("empty"); img.remove(); };
+    frame.appendChild(img); frame.appendChild(ph);
+    const cap = document.createElement("div");
+    cap.className = "cap"; cap.textContent = p.caption || "";
+    slide.appendChild(frame); slide.appendChild(cap);
+    track.appendChild(slide);
+    const d = document.createElement("i");
+    if (i === 0) d.className = "on";
+    dots.appendChild(d);
+  });
+  const dotEls = [...dots.children];
+  function syncDots(){
+    const t = track.getBoundingClientRect();
+    const center = t.left + t.width / 2;
+    let best = 0, bestD = Infinity;
+    [...track.children].forEach((el, i) => {
+      const r = el.getBoundingClientRect();
+      const d = Math.abs((r.left + r.width / 2) - center);
+      if (d < bestD) { bestD = d; best = i; }
+    });
+    dotEls.forEach((d, i) => d.classList.toggle("on", i === best));
+  }
+  track.addEventListener("scroll", syncDots, { passive: true });
+  syncDots();
+
+  // ---- العداد
+  const start = new Date(CONFIG.startDate).getTime();
+  const fmtDate = new Date(CONFIG.startDate).toLocaleDateString("ar-EG", { day: "numeric", month: "long", year: "numeric" });
+  $("since").textContent = "من " + fmtDate;
+  function tick(){
+    let diff = Date.now() - start;
+    if (isNaN(diff) || diff < 0) diff = 0;
+    const s = Math.floor(diff / 1000);
+    $("cD").textContent = ar(Math.floor(s / 86400));
+    $("cH").textContent = ar(Math.floor(s % 86400 / 3600));
+    $("cM").textContent = ar(Math.floor(s % 3600 / 60));
+    $("cS").textContent = ar(s % 60);
+  }
+  tick(); setInterval(tick, 1000);
+
+  // ---- التايم لاين
+  const events = $("events");
+  CONFIG.timeline.forEach((e) => {
+    const wrap = document.createElement("div");
+    wrap.className = "event";
+    wrap.innerHTML = '<div class="card"><div class="date"></div><h3></h3><p></p></div>';
+    wrap.querySelector(".date").textContent = e.date;
+    wrap.querySelector("h3").textContent = e.title;
+    wrap.querySelector("p").textContent = e.text;
+    events.appendChild(wrap);
+  });
+
+  // ---- فتح الظرف
+  const hero = $("hero"), sheetWrap = $("letter");
+  let opened = false;
+  function open(){
+    if (opened) return;
+    opened = true;
+    hero.classList.add("opened");
+    setTimeout(() => {
+      sheetWrap.classList.add("show");
+      sheetWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 620);
+  }
+  $("envelope").addEventListener("click", open);
+  $("hint").addEventListener("click", open);
+
+  // ---- لو حد فتح الصفحة بلينك لجزء معين (#letter مثلاً) نفتح الظرف على طول
+  if (/^#(letter|gallery|counter|timeline)$/.test(location.hash)) {
+    opened = true;
+    hero.classList.add("opened");
+    sheetWrap.classList.add("show");
+  }
+})();
+</script>
+</body>
+</html>
